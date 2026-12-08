@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ติดต่อสอบถาม - HealthyBlue</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0083B0; 
+            --secondary: #00B4DB;
+            --accent: #ffb347;
+            --text-dark: #333;
+            --bg-body: #f9fbfd;
+            --card-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            margin: 0; padding: 0;
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+        }
+
+        header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky; top: 0; z-index: 1000;
+        }
+
+        .container-header {
+            max-width: 1200px; margin: 0 auto; padding: 15px 20px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.8rem; font-weight: 600; color: var(--primary);
+            cursor: pointer; text-decoration: none;
+        }
+
+        .navbar ul {
+            list-style: none; margin: 0; padding: 0;
+            display: flex; gap: 30px;
+        }
+        .navbar a {
+            text-decoration: none; font-size: 1.05rem; color: #666; font-weight: 500; transition: 0.3s;
+            padding-bottom: 5px;
+        }
+        .navbar a:hover, .navbar a.active-nav {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .mobile-menu-btn { display: none; font-size: 1.5rem; cursor: pointer; }
+
+        .main-container {
+            max-width: 1100px; margin: 30px auto; padding: 0 20px 50px;
+            min-height: 80vh;
+        }
+
+        .page-section { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        h2.page-title {
+            color: var(--primary); border-left: 5px solid var(--accent);
+            padding-left: 15px; margin-bottom: 30px;
+        }
+
+        /* --- 4. Contact Page Styles --- */
+        .contact-box {
+            background: white; max-width: 600px; margin: 0 auto;
+            padding: 40px; border-radius: 20px; box-shadow: var(--card-shadow); text-align: center;
+        }
+        .contact-row {
+            display: flex; align-items: center; justify-content: center; gap: 15px;
+            margin: 20px 0; font-size: 1.1rem;
+        }
+
+        @media (max-width: 768px) {
+            .navbar { display: none; flex-direction: column; position: absolute; top: 60px; left: 0; width: 100%; background: white; padding: 20px; box-shadow: 0 5px 10px rgba(0,0,0,0.1); }
+            .navbar.active { display: flex; }
+            .navbar ul { flex-direction: column; gap: 15px; }
+            .mobile-menu-btn { display: block; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container-header">
+            <a href="index.html" class="logo">💙 HealthyBlue</a>
+            <div class="mobile-menu-btn" onclick="toggleMenu()">☰</div>
+            <nav class="navbar" id="navbar">
+                <ul>
+                    <li><a href="index.html">หน้าแรก</a></li>
+                    <li><a href="news.html">ข่าวสารสุขภาพ</a></li>
+                    <li><a href="hospital.html">โรงพยาบาลใกล้ตัว</a></li>
+                    <li><a href="contact.html" class="active-nav">ติดต่อสอบถาม</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <div id="contactPage" class="page-section">
+            <h2 class="page-title">📞 ติดต่อผู้พัฒนา</h2>
+            <div class="contact-box">
+                <img src="https://cdn-icons-png.flaticon.com/512/4712/4712109.png" style="width:100px; margin-bottom:20px;">
+                <h3>ทีมงาน HealthyBlue</h3>
+                <p>หากพบปัญหาการใช้งานหรือมีข้อเสนอแนะ สามารถติดต่อเราได้</p>
+                <div class="contact-row"><span>📧 Email:</span> warphngsbu@gmail.com</div>
+                <div class="contact-row"><span>📱 Tel:</span> 092-548 8049</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            document.querySelector('.navbar').classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

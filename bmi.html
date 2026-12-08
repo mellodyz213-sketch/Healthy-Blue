@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คำนวณ BMI - HealthyBlue</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0083B0; 
+            --secondary: #00B4DB;
+            --accent: #ffb347;
+            --text-dark: #333;
+            --bg-body: #f9fbfd;
+            --card-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            margin: 0; padding: 0;
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+        }
+
+        header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky; top: 0; z-index: 1000;
+        }
+
+        .container-header {
+            max-width: 1200px; margin: 0 auto; padding: 15px 20px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.8rem; font-weight: 600; color: var(--primary);
+            cursor: pointer; text-decoration: none;
+        }
+
+        .navbar ul {
+            list-style: none; margin: 0; padding: 0;
+            display: flex; gap: 30px;
+        }
+        .navbar a {
+            text-decoration: none; font-size: 1.05rem; color: #666; font-weight: 500; transition: 0.3s;
+        }
+
+        .mobile-menu-btn { display: none; font-size: 1.5rem; cursor: pointer; }
+
+        .main-container {
+            max-width: 1100px; margin: 30px auto; padding: 0 20px 50px;
+            min-height: 80vh;
+        }
+
+        .page-section { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .back-btn { cursor: pointer; color: #888; margin-bottom: 15px; display: inline-block; text-decoration: none; }
+        .back-btn:hover { color: var(--primary); }
+        .tool-card { background: white; padding: 30px; border-radius: 15px; box-shadow: var(--card-shadow); max-width: 600px; margin: 0 auto; }
+        
+        input, button {
+            width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px;
+            border: 1px solid #ddd; box-sizing: border-box; font-family: 'Kanit';
+        }
+        button { background: var(--primary); color: white; border: none; cursor: pointer; font-size: 1rem; }
+        button:hover { background: #005f80; }
+
+        /* ส่วนแสดงผลคำแนะนำ */
+        .result-box { display: none; margin-top: 25px; padding: 20px; border-radius: 12px; border-left: 5px solid #ccc; text-align: left; }
+        .bmi-score { font-size: 2rem; font-weight: bold; text-align: center; margin: 10px 0; }
+        .advice-title { font-weight: 600; font-size: 1.1rem; color: #333; margin-top: 15px; }
+        .advice-text { font-size: 0.95rem; color: #555; line-height: 1.6; margin: 5px 0 15px 0; }
+
+        /* ส่วนแสดงการ์ดท่าออกกำลังกาย */
+        .workout-title-area { border-top: 1px dashed #ddd; padding-top: 15px; margin-top: 15px; }
+        .workout-result-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; margin-top: 15px;
+        }
+        .workout-item {
+            background: #f8f9fa; border: 1px solid #eee; border-radius: 10px;
+            padding: 15px; text-align: center; cursor: pointer; transition: 0.3s;
+        }
+        .workout-item:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); border-color: var(--secondary); transform: translateY(-2px); }
+        .workout-emoji { font-size: 2.5rem; margin-bottom: 5px; }
+        .workout-item h4 { margin: 5px 0; font-size: 0.95rem; color: #333; }
+        .workout-tag { 
+            display: inline-block; font-size: 0.7rem; padding: 2px 8px; 
+            border-radius: 15px; background: #e3f2fd; color: var(--primary); margin-top: 5px;
+        }
+
+        /* หน้าต่าง Popup โชว์รูป */
+        .image-modal {
+            display: none; position: fixed; z-index: 2000; left: 0; top: 0;
+            width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.7);
+            align-items: center; justify-content: center; backdrop-filter: blur(4px);
+        }
+        .modal-content {
+            background-color: white; padding: 25px; border-radius: 15px;
+            max-width: 90%; width: 450px; text-align: center; position: relative;
+        }
+        .modal-content img { width: 100%; max-height: 300px; object-fit: cover; border-radius: 10px; margin-top: 10px; }
+        .close-modal-btn { background-color: #666; margin-top: 15px; width: auto; padding: 10px 30px; display: inline-block; }
+
+        @media (max-width: 768px) {
+            .navbar { display: none; flex-direction: column; position: absolute; top: 60px; left: 0; width: 100%; background: white; padding: 20px; box-shadow: 0 5px 10px rgba(0,0,0,0.1); }
+            .navbar.active { display: flex; }
+            .navbar ul { flex-direction: column; gap: 15px; }
+            .mobile-menu-btn { display: block; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container-header">
+            <a href="index.html" class="logo">💙 HealthyBlue</a>
+            <div class="mobile-menu-btn" onclick="toggleMenu()">☰</div>
+            <nav class="navbar" id="navbar">
+                <ul>
+                    <li><a href="index.html">หน้าแรก</a></li>
+                    <li><a href="news.html">ข่าวสารสุขภาพ</a></li>
+                    <li><a href="hospital.html">โรงพยาบาลใกล้ตัว</a></li>
+                    <li><a href="contact.html">ติดต่อสอบถาม</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <div id="tool_bmi" class="page-section">
+            <a href="index.html" class="back-btn">← กลับหน้าเมนูหลัก</a>
+            <div class="tool-card">
+                <h3>📊 คำนวณดัชนีมวลกาย (BMI)</h3>
+                <input type="number" id="w" placeholder="น้ำหนัก (กก.)">
+                <input type="number" id="h" placeholder="ส่วนสูง (ซม.)">
+                <button onclick="calBMI()">คำนวณผลลัพธ์</button>
+                
+                <div id="resultBox" class="result-box">
+                    <div id="bmiLabel" style="text-align:center; font-weight:500; color:#666;">ผลลัพธ์ BMI ของคุณคือ</div>
+                    <div id="bmiScore" class="bmi-score">22.50</div>
+                    <div id="bmiStatus" style="text-align:center; font-weight:600; font-size:1.2rem; margin-bottom:15px;">อยู่ในเกณฑ์: ปกติ</div>
+                    
+                    <div class="advice-title">💡 คำแนะนำในการดูแลสุขภาพ:</div>
+                    <div id="adviceText" class="advice-text">คำแนะนำ</div>
+                    
+                    <div class="workout-title-area">
+                        <div class="advice-title">🏋️ ท่าออกกำลังกายที่เหมาะสมสำหรับคุณ:</div>
+                        <p style="font-size:0.8rem; color:#888; margin: 2px 0;">(คลิกที่การ์ดเพื่อดูภาพตัวอย่างท่าทาง)</p>
+                        <div id="workoutGrid" class="workout-result-grid"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="imageModal" class="image-modal">
+        <div class="modal-content">
+            <h3 id="modalTitle" style="margin:5px 0 15px 0; color:var(--primary);">ชื่อท่า</h3>
+            <img id="modalImg" src="" alt="Workout Preview">
+            <br>
+            <button class="close-modal-btn" onclick="closePreview()">← กลับหน้าเดิม</button>
+        </div>
+    </div>
+
+    <script>
+        // ชุดข้อมูลท่าออกกำลังกายอ้างอิงร่วมกับ workout.html เพื่อดึงมาแสดงผลตามเงื่อนไข BMI
+        const workoutDB = [
+            { id: 0, name: "กระโดดตบ (Jumping Jacks)", type: "cardio", emoji: "🤸", tags: ["ลดน้ำหนัก", "วอร์มอัพ"], img: "https://images.unsplash.com/photo-1601422407692-ec4eeec1d9b3?auto=format&fit=crop&w=600&q=80" },
+            { id: 1, name: "สควอท (Squats)", type: "strength", emoji: "🏋️", tags: ["สร้างกล้ามเนื้อ", "ขา/ก้น"], img: "https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=600&q=80" },
+            { id: 2, name: "ดันพื้น (Push-ups)", type: "strength", emoji: "💪", tags: ["สร้างกล้ามเนื้อ", "อก/แขน"], img: "https://images.unsplash.com/photo-1598971639058-fab3c3109a00?auto=format&fit=crop&w=600&q=80" },
+            { id: 3, name: "แพลงก์ (Plank)", type: "core", emoji: "📏", tags: ["หน้าท้อง", "ความทนทาน"], img: "https://images.unsplash.com/photo-1566241142559-40e1dab26dc6?auto=format&fit=crop&w=600&q=80" },
+            { id: 4, name: "เบอร์พี (Burpees)", type: "cardio", emoji: "🔥", tags: ["ลดน้ำหนัก", "โหด"], img: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=600&q=80" },
+            { id: 5, name: "ลันจ์ (Lunges)", type: "strength", emoji: "🦵", tags: ["ขา", "การทรงตัว"], img: "https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?auto=format&fit=crop&w=600&q=80" },
+            { id: 6, name: "ไต่เขา (Mountain Climber)", type: "cardio", emoji: "⛰️", tags: ["ลดน้ำหนัก", "หน้าท้อง"], img: "https://images.unsplash.com/photo-1601422407692-ec4eeec1d9b3?auto=format&fit=crop&w=600&q=80" },
+            { id: 7, name: "ยกเข่าสูง (High Knees)", type: "cardio", emoji: "🏃", tags: ["เบิร์นไขมัน", "หัวใจ"], img: "https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=600&q=80" },
+            { id: 8, name: "ซิทอัพ (Sit-ups)", type: "core", emoji: "🍫", tags: ["หน้าท้อง", "ซิกแพค"], img: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=600&q=80" },
+            { id: 9, name: "สะพานโค้ง (Glute Bridge)", type: "strength", emoji: "🌉", tags: ["ก้น", "ปลอดภัยต่อเข่า"], img: "https://images.unsplash.com/photo-1518310383802-640c2de311b2?auto=format&fit=crop&w=600&q=80" },
+            { id: 10, name: "ท่าแมว/วัว (Cat-Cow)", type: "flex", emoji: "🐈", tags: ["ยืดเหยียด", "แก้ปวดหลัง"], img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=600&q=80" },
+            { id: 11, name: "ท่างู (Cobra Stretch)", type: "flex", emoji: "🐍", tags: ["ยืดอก", "ผ่อนคลาย"], img: "https://images.unsplash.com/photo-1599447421416-3414500d18a5?auto=format&fit=crop&w=600&q=80" },
+            { id: 12, name: "ท่าเด็ก (Child's Pose)", type: "flex", emoji: "👶", tags: ["พักผ่อน", "คลายเครียด"], img: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=600&q=80" },
+            { id: 13, name: "วอลล์ซิท (Wall Sit)", type: "strength", emoji: "🧱", tags: ["ความทนทาน", "ขา"], img: "https://images.unsplash.com/photo-1434608519344-49d77a699e1d?auto=format&fit=crop&w=600&q=80" },
+            { id: 14, name: "ชกมวยลม (Shadow Boxing)", type: "cardio", emoji: "🥊", tags: ["เรียกเหงื่อ", "แขน"], img: "https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=600&q=80" },
+            { id: 15, name: "ปั่นจักรยานอากาศ", type: "core", emoji: "🚲", tags: ["หน้าท้อง", "เอวเอส"], img: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=600&q=80" },
+            { id: 16, name: "ดันแขนหลัง (Tricep Dips)", type: "strength", emoji: "🪑", tags: ["ต้นแขน", "สร้างกล้าม"], img: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=600&q=80" },
+            { id: 17, name: "ยืดไหล่ (Shoulder Stretch)", type: "flex", emoji: "🙆", tags: ["แก้ออฟฟิศซินโดรม"], img: "https://images.unsplash.com/photo-1552196563-55cd4e45efb3?auto=format&fit=crop&w=600&q=80" }
+        ];
+
+        function toggleMenu() {
+            document.querySelector('.navbar').classList.toggle('active');
+        }
+
+        function calBMI() {
+            let w = parseFloat(document.getElementById('w').value);
+            let h = parseFloat(document.getElementById('h').value) / 100;
+            
+            if (!w || !h) {
+                alert("กรุณากรอกน้ำหนักและส่วนสูงให้ครบถ้วนก่อนคำนวณครับ");
+                return;
+            }
+
+            let bmi = (w / (h * h));
+            let bmiFixed = bmi.toFixed(2);
+            
+            const resultBox = document.getElementById('resultBox');
+            const bmiScoreEl = document.getElementById('bmiScore');
+            const bmiStatusEl = document.getElementById('bmiStatus');
+            const adviceTextEl = document.getElementById('adviceText');
+            
+            bmiScoreEl.innerText = bmiFixed;
+            resultBox.style.display = 'block';
+            
+            let status = "";
+            let advice = "";
+            let filterType = []; // ใช้สำหรับคัดกรองท่าออกกำลังกาย
+
+            // เงื่อนไขจำแนกเกณฑ์ระดับน้ำหนักและประเมินผลตามหลักมาตรฐานสาธารณสุข
+            if (bmi < 18.5) {
+                status = "น้ำหนักน้อยกว่าเกณฑ์ (ผอมเกินไป)";
+                resultBox.style.borderColor = "var(--secondary)";
+                bmiStatusEl.style.color = "var(--secondary)";
+                advice = "คุณมีน้ำหนักตัวที่น้อยกว่ามาตรฐาน **ควรเพิ่มระดับค่า BMI** ให้เข้าสู่เกณฑ์ปกติ โดยเน้นรับประทานอาหารประเภทโปรตีนและคาร์โบไฮเดรตที่มีคุณภาพเพื่อเสริมสร้างมวลกล้ามเนื้อ หลีกเลี่ยงการอดอาหาร และเน้นออกกำลังกายเพื่อเพิ่มมวลกล้ามเนื้อ (Weight Training) ไม่ควรเน้นการเบิร์นไขมันหนักจนเกินไปครับ";
+                filterType = ["strength", "core"];
+            } else if (bmi >= 18.5 && bmi < 23) {
+                status = "น้ำหนักปกติ (สุขภาพดี)";
+                resultBox.style.borderColor = "var(--success)";
+                bmiStatusEl.style.color = "var(--success)";
+                advice = "ยินดีด้วยครับ! น้ำหนักและดัชนีมวลกายของคุณอยู่ในเกณฑ์ที่สมดุลดีมาก **ควรประคองและรักษาค่า BMI นี้ไว้** โดยการกินอาหารให้ครบ 5 หมู่ ควบคุมปริมาณน้ำตาลและโซเดียมอย่างเหมาะสม และออกกำลังกายสม่ำเสมอสัปดาห์ละ 150 นาที เพื่อคงความแข็งแรงของหัวใจและระบบกล้ามเนื้อครับ";
+                filterType = ["strength", "cardio", "core", "flex"];
+            } else if (bmi >= 23 && bmi < 25) {
+                status = "น้ำหนักเกินเกณฑ์ (ท้วม)";
+                resultBox.style.borderColor = "var(--warning)";
+                bmiStatusEl.style.color = "var(--warning)";
+                advice = "น้ำหนักตัวของคุณเริ่มก้าวเข้าสู่ภาวะเริ่มอ้วน **ควรควบคุมหรือลดระดับค่า BMI เล็กน้อย** แนะนำให้ปรับพฤติกรรมการบริโภคโดยลดการกินของทอด ของมัน แป้งขัดสี และน้ำตาลลง (แนะนำปรับการกินสูตร 2:1:1) ร่วมกับการทำกิจกรรมทางกายเพิ่มขึ้นเพื่อดึงพลังงานส่วนเกินออกมาใช้ครับ";
+                filterType = ["cardio", "core", "strength"];
+            } else if (bmi >= 25 && bmi < 30) {
+                status = "อ้วนระดับที่ 1 (อ้วนระยะเริ่มต้น)";
+                resultBox.style.borderColor = "var(--accent)";
+                bmiStatusEl.style.color = "var(--accent)";
+                advice = "ดัชนีมวลกายจัดอยู่ในเกณฑ์อ้วนระยะแรก **ควรวางแผนลดค่า BMI ลงอย่างจริงจัง** เพื่อป้องกันความเสี่ยงโรคเรื้อรัง (เบาหวาน ความดันโลหิตสูง) ควรจำกัดพลังงานที่ได้รับจากการกินอาหารในแต่ละวัน (Caloric Deficit) และเน้นโปรแกรมคาร์ดิโอที่ช่วยกระตุ้นการเผาผลาญพลังงานและลดไขมันสะสมสะดวกรวดเร็วขึ้นครับ";
+                filterType = ["cardio", "core"];
+            } else {
+                status = "อ้วนระดับที่ 2 (อ้วนมากอันตราย)";
+                resultBox.style.borderColor = "var(--danger)";
+                bmiStatusEl.style.color = "var(--danger)";
+                advice = "คุณมีภาวะอ้วนระดับรุนแรง **จำเป็นต้องลดค่า BMI ลงเพื่อความปลอดภัยต่อสุขภาพ** แนะนำให้ปรึกษาแพทย์หรือนักโภชนาการควบคู่ไปด้วย ควรปรับอาหารอย่างเข้มงวด สำหรับการออกกำลังกาย ควรหลีกเลี่ยงท่าที่มีแรงกระแทกสูง (เช่น กระโดด, วิ่งหนัก) เพื่อเซฟข้อเข่า และหันมาเล่นท่าที่มีแรงกระแทกต่ำ (Low-impact) แทนครับ";
+                filterType = ["flex", "core", "strength"]; // เลือกท่าปลอดภัยและแรงกระแทกต่ำ
+            }
+
+            bmiStatusEl.innerText = "อยู่ในเกณฑ์: " + status;
+            adviceTextEl.innerHTML = advice;
+            
+            // เรียกฟังก์ชันแสดงผลการ์ดออกกำลังกายย่อยตามเคส
+            generateBmiWorkoutGrid(filterType, bmi);
+        }
+
+        // ฟังก์ชันจัดกลุ่มและเรนเดอร์การ์ดแนะนำท่าบริหารตามเกณฑ์พลังงาน
+        function generateBmiWorkoutGrid(types, bmiValue) {
+            const grid = document.getElementById('workoutGrid');
+            grid.innerHTML = "";
+
+            let filteredExercises = workoutDB.filter(ex => types.includes(ex.type));
+
+            // กรณีอ้วนมาก (BMI >= 30) คัดกรองเซฟตี้เพิ่มเป็นพิเศษ ป้องกันแรงกระแทกข้อเข่า
+            if (bmiValue >= 30) {
+                filteredExercises = filteredExercises.filter(ex => 
+                    ex.name !== "กระโดดตบ (Jumping Jacks)" && 
+                    ex.name !== "เบอร์พี (Burpees)" && 
+                    ex.name !== "ยกเข่าสูง (High Knees)"
+                );
+            }
+
+            // แสดงผลการ์ดออกกำลังกายสูงสุด 4 ท่าที่แมตช์ที่สุด
+            filteredExercises.slice(0, 4).forEach(item => {
+                let card = `
+                    <div class="workout-item" onclick="previewImage(${item.id})">
+                        <div class="workout-emoji">${item.emoji}</div>
+                        <h4>${item.name}</h4>
+                        <div class="workout-tag">${item.tags[0]}</div>
+                    </div>
+                `;
+                grid.innerHTML += card;
+            });
+        }
+
+        // ระบบควบคุม Popup สำหรับดูรูปตัวอย่างท่าทาง
+        function previewImage(id) {
+            const item = workoutDB.find(w => w.id === id);
+            if (item) {
+                document.getElementById('modalTitle').innerText = item.name;
+                document.getElementById('modalImg').src = item.img;
+                document.getElementById('imageModal').style.display = 'flex';
+            }
+        }
+
+        function closePreview() {
+            document.getElementById('imageModal').style.display = 'none';
+        }
+
+        // ปิดหน้าต่าง Popup เมื่อผู้ใช้คลิกพื้นที่นอกกล่องแสดงรูปภาพ
+        window.onclick = function(event) {
+            const modal = document.getElementById('imageModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

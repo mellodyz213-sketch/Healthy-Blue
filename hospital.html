@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>โรงพยาบาลใกล้ตัว - HealthyBlue</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0083B0; 
+            --secondary: #00B4DB;
+            --accent: #ffb347;
+            --text-dark: #333;
+            --bg-body: #f9fbfd;
+            --card-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            margin: 0; padding: 0;
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+        }
+
+        header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky; top: 0; z-index: 1000;
+        }
+
+        .container-header {
+            max-width: 1200px; margin: 0 auto; padding: 15px 20px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.8rem; font-weight: 600; color: var(--primary);
+            cursor: pointer; text-decoration: none;
+        }
+
+        .navbar ul {
+            list-style: none; margin: 0; padding: 0;
+            display: flex; gap: 30px;
+        }
+        .navbar a {
+            text-decoration: none; font-size: 1.05rem; color: #666; font-weight: 500; transition: 0.3s;
+            padding-bottom: 5px;
+        }
+        .navbar a:hover, .navbar a.active-nav {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .mobile-menu-btn { display: none; font-size: 1.5rem; cursor: pointer; }
+
+        .main-container {
+            max-width: 1100px; margin: 30px auto; padding: 0 20px 50px;
+            min-height: 80vh;
+        }
+
+        .page-section { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .back-btn { cursor: pointer; color: #888; margin-bottom: 20px; display: inline-block; text-decoration: none; font-weight: 500; }
+        .back-btn:hover { color: var(--primary); }
+
+        h2.page-title {
+            color: var(--primary); border-left: 5px solid var(--accent);
+            padding-left: 15px; margin-bottom: 25px; margin-top: 10px;
+        }
+
+        /* --- Hospital Page Styles --- */
+        .region-group { margin-bottom: 30px; }
+        .region-header {
+            background: #eee; padding: 10px 20px; border-radius: 8px;
+            font-weight: 600; color: #555; margin-bottom: 15px;
+            border-left: 4px solid var(--secondary);
+        }
+        .hospital-list {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px;
+            margin-top: 10px;
+        }
+        .hospital-card {
+            background: white; padding: 15px; border-radius: 10px;
+            border: 1px solid #eee; display: flex; align-items: center; justify-content: space-between;
+            transition: all 0.2s; text-decoration: none; color: inherit; cursor: pointer;
+        }
+        .hospital-card:hover { 
+            border-color: var(--secondary); 
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            transform: translateX(5px);
+            background-color: #f7fcff;
+        }
+        .hos-info-box { display: flex; align-items: center; gap: 10px; }
+        .hos-icon { font-size: 1.2rem; }
+        .map-link-icon { font-size: 0.85rem; color: #aaa; transition: 0.2s; }
+        .hospital-card:hover .map-link-icon { color: var(--primary); font-weight: bold; }
+
+        @media (max-width: 768px) {
+            .navbar { display: none; flex-direction: column; position: absolute; top: 60px; left: 0; width: 100%; background: white; padding: 20px; box-shadow: 0 5px 10px rgba(0,0,0,0.1); z-index: 1001; }
+            .navbar.active { display: flex; }
+            .navbar ul { flex-direction: column; gap: 15px; }
+            .mobile-menu-btn { display: block; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container-header">
+            <a href="index.html" class="logo">💙 HealthyBlue</a>
+            <div class="mobile-menu-btn" onclick="toggleMenu()">☰</div>
+            <nav class="navbar" id="navbar">
+                <ul>
+                    <li><a href="index.html">หน้าแรก</a></li>
+                    <li><a href="news.html">ข่าวสารสุขภาพ</a></li>
+                    <li><a href="hospital.html" class="active-nav">โรงพยาบาลใกล้ตัว</a></li>
+                    <li><a href="contact.html">ติดต่อสอบถาม</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <a href="index.html" class="back-btn">← กลับหน้าเมนูหลัก</a>
+
+        <div id="hospitalPage" class="page-section">
+            <h2 class="page-title">🏥 โรงพยาบาลใกล้ตัว</h2>
+            <p style="font-size:0.9rem; color:#777; margin-top:-15px; margin-bottom:25px;">*คุณสามารถคลิกที่บัตรโรงพยาบาลเพื่อเปิดตำแหน่งแผนที่นำทางบน Google Maps ได้ทันที</p>
+            
+            <div class="region-group">
+                <div class="region-header">📍 กรุงเทพและปริมณฑล</div>
+                <div class="hospital-list">
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.ศิริราช" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.ศิริราช</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.รามาธิบดี" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.รามาธิบดี</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.จุฬาลงกรณ์" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.จุฬาลงกรณ์</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.ราชวิถี" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.ราชวิถี</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.พระมงกุฎเกล้า" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.พระมงกุฎเกล้า</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.วชิรพยาบาล" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.วชิรพยาบาล</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.ธรรมศาสตร์เฉลิมพระเกียรติ" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.ธรรมศาสตร์ฯ</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.บำรุงราษฎร์" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.บำรุงราษฎร์ (เอกชน)</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.กรุงเทพ" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.กรุงเทพ (เอกชน)</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.สมิติเวช+สุขุมวิท" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.สมิติเวช สุขุมวิท (เอกชน)</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.เปาโล+พหลโยธิน" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.เปาโล พหลโยธิน (เอกชน)</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.เกษมราษฎร์+ประชาชื่น" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.เกษมราษฎร์ ประชาชื่น (เอกชน)</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                </div>
+            </div>
+
+            <div class="region-group">
+                <div class="region-header">📍 ภาคเหนือ</div>
+                <div class="hospital-list">
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.มหาราชนครเชียงใหม่" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.มหาราชนครเชียงใหม่ (สวนดอก)</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.ลำปาง" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.ลำปาง</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.พุทธชินราช" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.พุทธชินราช (พิษณุโลก)</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.เชียงรายประชานุเคราะห์" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.เชียงรายประชานุเคราะห์</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.นครพิงค์" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.นครพิงค์ (เชียงใหม่)</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.น่าน" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.น่าน</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.อุตรดิตถ์" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.อุตรดิตถ์</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.แพร่" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.แพร่</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.ลำพูน" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.ลำพูน</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.เพชรบูรณ์" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.เพชรบูรณ์</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.พะเยา" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.พะเยา</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=ศูนย์ศรีพัฒน์" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> ศูนย์ศรีพัฒน์ (เชียงใหม่)</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                </div>
+            </div>
+
+            <div class="region-group">
+                <div class="region-header">📍 ภาคตะวันออกเฉียงเหนือ</div>
+                <div class="hospital-list">
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.มหาราชนครราชสีมา" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.มหาราชนครราชสีมา</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.ขอนแก่น" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.ขอนแก่น</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.ศรีนครินทร์+ขอนแก่น" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.ศรีนครินทร์ (ม.ขอนแก่น)</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.อุดรธานี" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.อุดรธานี</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.สรรพสิทธิประสงค์" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.สรรพสิทธิประสงค์ (อุบลฯ)</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.สุรินทร์" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.สุรินทร์</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.บุรีรัมย์" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.บุรีรัมย์</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.ร้อยเอ็ด" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.ร้อยเอ็ด</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.ศรีสะเกษ" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.ศรีสะเกษ</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.ชัยภูมิ" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.ชัยภูมิ</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.สกลนคร" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.สกลนคร</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.มหาสารคาม" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.มหาสารคาม</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                </div>
+            </div>
+            
+             <div class="region-group">
+                <div class="region-header">📍 ภาคใต้</div>
+                <div class="hospital-list">
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.สงขลานครินทร์" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.สงขลานครินทร์ (หาดใหญ่)</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.มหาราชนครศรีธรรมราช" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.มหาราชนครศรีธรรมราช</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.วชิระภูเก็ต" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.วชิระภูเก็ต</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.หาดใหญ่" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.หาดใหญ่</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.สุราษฎร์ธานี" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.สุราษฎร์ธานี</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.ตรัง" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.ตรัง</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.ยะลา" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.ยะลา</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.ปัตตานี" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.ปัตตานี</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.กระบี่" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.กระบี่</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.ชุมพรเขตรอุดมศักดิ์" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.ชุมพรเขตรอุดมศักดิ์</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.สตูล" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.สตูล</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=รพ.ดีบุก" target="_blank" class="hospital-card"><div class="hos-info-box"><span class="hos-icon">🏥</span> รพ.ดีบุก (ภูเก็ต)</div> <span class="map-link-icon">แผนที่ ➜</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            document.querySelector('.navbar').classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

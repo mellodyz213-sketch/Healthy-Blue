@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แนะนำท่าออกกำลังกาย - HealthyBlue</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0083B0; 
+            --secondary: #00B4DB;
+            --accent: #ffb347;
+            --text-dark: #333;
+            --bg-body: #f9fbfd;
+            --card-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            margin: 0; padding: 0;
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+        }
+
+        header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky; top: 0; z-index: 1000;
+        }
+
+        .container-header {
+            max-width: 1200px; margin: 0 auto; padding: 15px 20px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.8rem; font-weight: 600; color: var(--primary);
+            cursor: pointer; text-decoration: none;
+        }
+
+        .navbar ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 30px; }
+        .navbar a { text-decoration: none; font-size: 1.05rem; color: #666; font-weight: 500; }
+
+        .mobile-menu-btn { display: none; font-size: 1.5rem; cursor: pointer; }
+
+        .main-container {
+            max-width: 1100px; margin: 30px auto; padding: 0 20px 50px;
+            min-height: 80vh;
+        }
+
+        .page-section { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .back-btn { cursor: pointer; color: #888; margin-bottom: 15px; display: inline-block; text-decoration: none; }
+        .back-btn:hover { color: var(--primary); }
+        .tool-card { background: white; padding: 30px; border-radius: 15px; box-shadow: var(--card-shadow); max-width: 500px; margin: 0 auto; }
+        
+        input, select, button {
+            width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px;
+            border: 1px solid #ddd; box-sizing: border-box; font-family: 'Kanit';
+        }
+        button { background: var(--primary); color: white; border: none; cursor: pointer; font-size: 1rem; }
+        button:hover { background: #005f80; }
+        
+        .workout-result-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; margin-top: 30px;
+        }
+        .workout-item {
+            background: #fff; border: 1px solid #eee; border-radius: 12px;
+            padding: 20px; text-align: center; transition: 0.3s;
+            cursor: pointer; color: inherit; display: block;
+        }
+        .workout-item:hover { box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-color: var(--secondary); transform: translateY(-3px); }
+        .workout-emoji { font-size: 3rem; margin-bottom: 10px; }
+        .workout-tag { 
+            display: inline-block; font-size: 0.75rem; padding: 3px 10px; 
+            border-radius: 15px; background: #e3f2fd; color: var(--primary); margin-top: 10px; margin-right: 2px;
+        }
+
+        /* --- CSS ส่วนของ Popup (Modal) หน้าต่างแสดงรูปภาพ --- */
+        .image-modal {
+            display: none; position: fixed; z-index: 2000; left: 0; top: 0;
+            width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.7);
+            align-items: center; justify-content: center; backdrop-filter: blur(4px);
+            animation: fadeIn 0.3s ease-out;
+        }
+        .modal-content {
+            background-color: white; padding: 25px; border-radius: 15px;
+            max-width: 90%; width: 500px; text-align: center; box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+            position: relative; animation: scaleUp 0.3s ease-out;
+        }
+        @keyframes scaleUp { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .modal-content img {
+            width: 100%; max-height: 350px; object-fit: cover; border-radius: 10px; margin-top: 10px;
+        }
+        .modal-title { margin: 5px 0 15px 0; color: var(--primary); }
+        .close-modal-btn {
+            background-color: #666; margin-top: 15px; width: auto; padding: 10px 30px; display: inline-block;
+        }
+        .close-modal-btn:hover { background-color: #444; }
+
+        @media (max-width: 768px) {
+            .navbar { display: none; flex-direction: column; position: absolute; top: 60px; left: 0; width: 100%; background: white; padding: 20px; box-shadow: 0 5px 10px rgba(0,0,0,0.1); }
+            .navbar.active { display: flex; }
+            .navbar ul { flex-direction: column; gap: 15px; }
+            .mobile-menu-btn { display: block; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container-header">
+            <a href="index.html" class="logo">💙 HealthyBlue</a>
+            <div class="mobile-menu-btn" onclick="toggleMenu()">☰</div>
+            <nav class="navbar" id="navbar">
+                <ul>
+                    <li><a href="index.html">หน้าแรก</a></li>
+                    <li><a href="news.html">ข่าวสารสุขภาพ</a></li>
+                    <li><a href="hospital.html">โรงพยาบาลใกล้ตัว</a></li>
+                    <li><a href="contact.html">ติดต่อสอบถาม</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <div id="tool_workout" class="page-section">
+            <a href="index.html" class="back-btn">← กลับหน้าเมนูหลัก</a>
+            <div class="tool-card" style="max-width:800px;">
+                <h3 style="text-align:center;">🏋️ แนะนำท่าออกกำลังกาย</h3>
+                <p style="text-align:center; color:#666;">กรอกข้อมูลเพื่อรับคำแนะนำที่เหมาะสมกับคุณ</p>
+                
+                <div style="background:#f0f7ff; padding:20px; border-radius:15px; margin-top:20px; border:1px solid #cce4ff;">
+                    <label>🎂 อายุปัจจุบัน (ปี):</label>
+                    <input type="number" id="userAge" placeholder="ระบุอายุของคุณ (เช่น 25)">
+                    
+                    <label>⚧️ เพศสภาพ:</label>
+                    <select id="userGender">
+                        <option value="male">ชาย (Male)</option>
+                        <option value="female">หญิง (Female)</option>
+                        <option value="other">อื่น ๆ / ไม่ระบุ (Other)</option>
+                    </select>
+
+                    <label>🎯 เป้าหมายการออกกำลังกาย:</label>
+                    <select id="userGoal">
+                        <option value="weight_loss">ลดน้ำหนัก / เบิร์นไขมัน</option>
+                        <option value="muscle">สร้างกล้ามเนื้อ / กระชับสัดส่วน</option>
+                        <option value="health">เพื่อสุขภาพ / ยืดเหยียด / ผ่อนคลาย</option>
+                    </select>
+                    
+                    <button onclick="recommendWorkout()">🔍 ค้นหาท่าที่เหมาะสม</button>
+                </div>
+
+                <div id="workoutResultArea" style="display:none;">
+                    <h4 style="margin-top:30px; border-bottom:2px solid var(--accent); display:inline-block; padding-bottom:5px;">✅ โปรแกรมแนะนำสำหรับคุณ</h4>
+                    <p style="font-size:0.85rem; color:#666; margin: 5px 0 0 0;">*สามารถคลิกที่การ์ดเพื่อดูภาพตัวอย่างของแต่ละท่าได้</p>
+                    <div id="workoutGrid" class="workout-result-grid"></div>
+                    <p style="text-align:center; margin-top:20px; font-size:0.9rem; color:#888;">*ควรวอร์มอัพก่อนออกกำลังกายทุกครั้ง</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="imageModal" class="image-modal">
+        <div class="modal-content">
+            <h3 id="modalTitle" class="modal-title">ชื่อท่าออกกำลังกาย</h3>
+            <img id="modalImg" src="" alt="Workout Preview">
+            <br>
+            <button class="close-modal-btn" onclick="closePreview()">← กลับหน้าเดิม</button>
+        </div>
+    </div>
+
+    <script>
+        const workoutDB = [
+            { id: 0, name: "กระโดดตบ (Jumping Jacks)", type: "cardio", intensity: "high", emoji: "🤸", tags: ["ลดน้ำหนัก", "วอร์มอัพ"], img: "https://images.unsplash.com/photo-1601422407692-ec4eeec1d9b3?auto=format&fit=crop&w=600&q=80" },
+            { id: 1, name: "สควอท (Squats)", type: "strength", intensity: "medium", emoji: "🏋️", tags: ["สร้างกล้ามเนื้อ", "ขา/ก้น"], img: "https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=600&q=80" },
+            { id: 2, name: "ดันพื้น (Push-ups)", type: "strength", intensity: "high", emoji: "💪", tags: ["สร้างกล้ามเนื้อ", "อก/แขน"], img: "https://images.unsplash.com/photo-1598971639058-fab3c3109a00?auto=format&fit=crop&w=600&q=80" },
+            { id: 3, name: "แพลงก์ (Plank)", type: "core", intensity: "medium", emoji: "📏", tags: ["หน้าท้อง", "ความทนทาน"], img: "https://images.unsplash.com/photo-1566241142559-40e1dab26dc6?auto=format&fit=crop&w=600&q=80" },
+            { id: 4, name: "เบอร์พี (Burpees)", type: "cardio", intensity: "very_high", emoji: "🔥", tags: ["ลดน้ำหนัก", "โหด"], img: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=600&q=80" },
+            { id: 5, name: "ลันจ์ (Lunges)", type: "strength", intensity: "medium", emoji: "🦵", tags: ["ขา", "การทรงตัว"], img: "https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?auto=format&fit=crop&w=600&q=80" },
+            { id: 6, name: "ไต่เขา (Mountain Climber)", type: "cardio", intensity: "high", emoji: "⛰️", tags: ["ลดน้ำหนัก", "หน้าท้อง"], img: "https://images.unsplash.com/photo-1601422407692-ec4eeec1d9b3?auto=format&fit=crop&w=600&q=80" },
+            { id: 7, name: "ยกเข่าสูง (High Knees)", type: "cardio", intensity: "high", emoji: "🏃", tags: ["เบิร์นไขมัน", "หัวใจ"], img: "https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=600&q=80" },
+            { id: 8, name: "ซิทอัพ (Sit-ups)", type: "core", intensity: "medium", emoji: "🍫", tags: ["หน้าท้อง", "ซิกแพค"], img: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=600&q=80" },
+            { id: 9, name: "สะพานโค้ง (Glute Bridge)", type: "strength", intensity: "low", emoji: "🌉", tags: ["ก้น", "ปลอดภัยต่อเข่า"], img: "https://images.unsplash.com/photo-1518310383802-640c2de311b2?auto=format&fit=crop&w=600&q=80" },
+            { id: 10, name: "ท่าแมว/วัว (Cat-Cow)", type: "flex", intensity: "low", emoji: "🐈", tags: ["ยืดเหยียด", "แก้ปวดหลัง"], img: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=600&q=80" },
+            { id: 11, name: "ท่างู (Cobra Stretch)", type: "flex", intensity: "low", emoji: "🐍", tags: ["ยืดอก", "ผ่อนคลาย"], img: "https://images.unsplash.com/photo-1599447421416-3414500d18a5?auto=format&fit=crop&w=600&q=80" },
+            { id: 12, name: "ท่าเด็ก (Child's Pose)", type: "flex", intensity: "low", emoji: "👶", tags: ["พักผ่อน", "คลายเครียด"], img: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=600&q=80" },
+            { id: 13, name: "วอลล์ซิท (Wall Sit)", type: "strength", intensity: "low_impact", emoji: "🧱", tags: ["ความทนทาน", "ขา"], img: "https://images.unsplash.com/photo-1434608519344-49d77a699e1d?auto=format&fit=crop&w=600&q=80" },
+            { id: 14, name: "ชกมวยลม (Shadow Boxing)", type: "cardio", intensity: "medium", emoji: "🥊", tags: ["เรียกเหงื่อ", "แขน"], img: "https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=600&q=80" },
+            { id: 15, name: "ปั่นจักรยานอากาศ", type: "core", intensity: "medium", emoji: "🚲", tags: ["หน้าท้อง", "เอวเอส"], img: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=600&q=80" },
+            { id: 16, name: "ดันแขนหลัง (Tricep Dips)", type: "strength", intensity: "medium", emoji: "🪑", tags: ["ต้นแขน", "สร้างกล้าม"], img: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=600&q=80" },
+            { id: 17, name: "ยืดไหล่ (Shoulder Stretch)", type: "flex", intensity: "low", emoji: "🙆", tags: ["แก้ออฟฟิศซินโดรม"], img: "https://images.unsplash.com/photo-1552196563-55cd4e45efb3?auto=format&fit=crop&w=600&q=80" }
+        ];
+
+        function toggleMenu() {
+            document.querySelector('.navbar').classList.toggle('active');
+        }
+
+        function recommendWorkout() {
+            const age = parseInt(document.getElementById('userAge').value);
+            const gender = document.getElementById('userGender').value;
+            const goal = document.getElementById('userGoal').value;
+            const resultArea = document.getElementById('workoutResultArea');
+            const grid = document.getElementById('workoutGrid');
+
+            if (!age) { alert("กรุณาระบุอายุของคุณ"); return; }
+
+            let recommended = [];
+            let safeDB = workoutDB;
+            
+            if (age >= 50) {
+                safeDB = workoutDB.filter(w => w.intensity !== 'very_high' && w.name !== 'กระโดดตบ (Jumping Jacks)' && w.name !== 'ยกเข่าสูง (High Knees)');
+            }
+
+            if (goal === 'weight_loss') {
+                recommended = safeDB.filter(w => w.type === 'cardio' || w.type === 'strength' || w.type === 'core');
+            } else if (goal === 'muscle') {
+                recommended = safeDB.filter(w => w.type === 'strength' || w.type === 'core');
+            } else if (goal === 'health') {
+                recommended = safeDB.filter(w => w.type === 'flex' || w.intensity === 'low' || w.intensity === 'low_impact');
+            }
+
+            if (gender === 'female' && goal !== 'health') {
+                let extraFlex = safeDB.filter(w => (w.type === 'flex' || w.name === 'สะพานโค้ง (Glute Bridge)' || w.name === 'ปั่นจักรยานอากาศ') && !recommended.includes(w));
+                recommended = extraFlex.slice(0, 2).concat(recommended);
+            } else if (gender === 'male' && goal !== 'health') {
+                let extraStrength = safeDB.filter(w => (w.name === 'ดันพื้น (Push-ups)' || w.name === 'ดันแขนหลัง (Tricep Dips)') && !recommended.includes(w));
+                recommended = extraStrength.concat(recommended.filter(w => w.name !== 'ดันพื้น (Push-ups)' && w.name !== 'ดันแขนหลัง (Tricep Dips)'));
+            }
+
+            if(recommended.length < 6) {
+                let fillers = workoutDB.filter(w => !recommended.includes(w));
+                recommended = recommended.concat(fillers);
+            }
+
+            grid.innerHTML = "";
+            recommended.slice(0, 8).forEach(item => {
+                let card = `
+                    <div class="workout-item" onclick="previewImage(${item.id})">
+                        <div class="workout-emoji">${item.emoji}</div>
+                        <h4>${item.name}</h4>
+                        <div class="workout-tag">${item.tags[0]}</div>
+                        <div class="workout-tag">${item.tags[1]}</div>
+                    </div>
+                `;
+                grid.innerHTML += card;
+            });
+
+            resultArea.style.display = 'block';
+            resultArea.scrollIntoView({behavior: "smooth"});
+        }
+
+        /* --- ฟังก์ชันการเปิด-ปิดหน้าต่าง Popup รูปภาพ --- */
+        function previewImage(id) {
+            const item = workoutDB.find(w => w.id === id);
+            if (item) {
+                document.getElementById('modalTitle').innerText = item.name;
+                document.getElementById('modalImg').src = item.img;
+                document.getElementById('imageModal').style.display = 'flex';
+            }
+        }
+
+        function closePreview() {
+            document.getElementById('imageModal').style.display = 'none';
+        }
+
+        // ปิดหน้าต่างเมื่อผู้ใช้งานคลิกพื้นที่สีดำรอบๆ ตัวคอนเทนต์
+        window.onclick = function(event) {
+            const modal = document.getElementById('imageModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

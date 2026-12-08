@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthyBlue - สุขภาพครบวงจร</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0083B0; 
+            --secondary: #00B4DB;
+            --accent: #ffb347;
+            --text-dark: #333;
+            --bg-body: #f9fbfd;
+            --card-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            --success: #28a745;
+            --danger: #dc3545;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            margin: 0; padding: 0;
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+        }
+
+        /* --- Header & Navbar --- */
+        header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky; top: 0; z-index: 1000;
+        }
+
+        .container-header {
+            max-width: 1200px; margin: 0 auto; padding: 15px 20px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.8rem; font-weight: 600; color: var(--primary);
+            cursor: pointer; text-decoration: none;
+        }
+
+        .navbar ul {
+            list-style: none; margin: 0; padding: 0;
+            display: flex; gap: 30px;
+        }
+        .navbar a {
+            text-decoration: none; font-size: 1.05rem; color: #666; font-weight: 500; transition: 0.3s;
+            padding-bottom: 5px;
+        }
+        .navbar a:hover, .navbar a.active-nav {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .mobile-menu-btn { display: none; font-size: 1.5rem; cursor: pointer; }
+
+        /* --- Content Container --- */
+        .main-container {
+            max-width: 1100px; margin: 30px auto; padding: 0 20px 50px;
+            min-height: 80vh;
+        }
+
+        .page-section { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- 1. Home Page Styles --- */
+        .hero-banner {
+            background: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%);
+            border-radius: 20px; padding: 40px; text-align: center; margin-bottom: 40px;
+            color: #005662;
+        }
+        
+        /* Grid Menu (เครื่องมือ) */
+        .menu-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; margin-bottom: 50px;
+        }
+        .menu-card {
+            background: white; border-radius: 15px; overflow: hidden;
+            box-shadow: var(--card-shadow); cursor: pointer; transition: 0.3s;
+            text-align: center; border: 1px solid #edf2f7; text-decoration: none; color: inherit;
+        }
+        .menu-card:hover { transform: translateY(-8px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .card-icon { height: 140px; display: flex; align-items: center; justify-content: center; font-size: 4rem; }
+        .card-body { padding: 15px; }
+        .bg-p1 { background: #e0f7fa; color: #006064; }
+        .bg-p2 { background: #e8f5e9; color: #1b5e20; }
+        .bg-p3 { background: #fff3e0; color: #e65100; }
+        .bg-p4 { background: #f3e5f5; color: #4a148c; }
+
+        /* Infographic Section Styles */
+        .info-section-title {
+            text-align: center; margin-bottom: 30px; position: relative;
+        }
+        .info-section-title span {
+            background: var(--bg-body); padding: 0 15px; position: relative; z-index: 1;
+            color: #555; font-size: 1.4rem; font-weight: 500;
+        }
+        .info-section-title::before {
+            content: ""; position: absolute; top: 50%; left: 0; width: 100%; height: 1px; background: #ddd; z-index: 0;
+        }
+
+        .info-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;
+        }
+        .info-card {
+            background: white; border-radius: 12px; overflow: hidden;
+            box-shadow: var(--card-shadow); transition: 0.3s;
+            position: relative;
+        }
+        .info-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        
+        .info-link { display: block; text-decoration: none; color: inherit; position: relative; }
+
+        .info-img-box {
+            width: 100%; height: 350px; 
+            background-color: #eee;
+            position: relative; overflow: hidden;
+        }
+        .info-img-box img {
+            width: 100%; height: 100%; object-fit: cover; transition: 0.5s;
+        }
+        .info-card:hover img { transform: scale(1.05); filter: brightness(90%); }
+        
+        .hover-icon {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            color: white; font-size: 2rem; opacity: 0; transition: 0.3s; z-index: 2;
+            background: rgba(0,0,0,0.4); padding: 15px; border-radius: 50%;
+        }
+        .info-card:hover .hover-icon { opacity: 1; }
+
+        .info-label {
+            position: absolute; bottom: 0; left: 0; width: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0)); 
+            color: white; padding: 15px 10px;
+            text-align: center; font-size: 0.95rem; font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .navbar { display: none; flex-direction: column; position: absolute; top: 60px; left: 0; width: 100%; background: white; padding: 20px; box-shadow: 0 5px 10px rgba(0,0,0,0.1); }
+            .navbar.active { display: flex; }
+            .navbar ul { flex-direction: column; gap: 15px; }
+            .mobile-menu-btn { display: block; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container-header">
+            <a href="index.html" class="logo">💙 HealthyBlue</a>
+            <div class="mobile-menu-btn" onclick="toggleMenu()">☰</div>
+            <nav class="navbar" id="navbar">
+                <ul>
+                    <li><a href="index.html" class="active-nav">หน้าแรก</a></li>
+                    <li><a href="news.html">ข่าวสารสุขภาพ</a></li>
+                    <li><a href="hospital.html">โรงพยาบาลใกล้ตัว</a></li>
+                    <li><a href="contact.html">ติดต่อสอบถาม</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <div id="homePage" class="page-section">
+            <div class="hero-banner">
+                <h1>ยินดีต้อนรับสู่ HealthyBlue</h1>
+                <p>เลือกเมนูการใช้งานเพื่อสุขภาพที่ดีของคุณ</p>
+            </div>
+            
+            <h3 style="text-align:center; margin-bottom:20px; color:#555;">เครื่องมือดูแลสุขภาพ</h3>
+            <div class="menu-grid">
+                <a href="bmi.html" class="menu-card">
+                    <div class="card-icon bg-p1">⚖️</div>
+                    <div class="card-body"><h3>คำนวณ BMI</h3><p>วิเคราะห์ดัชนีมวลกาย</p></div>
+                </a>
+                <a href="food.html" class="menu-card">
+                    <div class="card-icon bg-p2">🥗</div>
+                    <div class="card-body"><h3>บันทึกอาหาร</h3><p>นับแคลอรี่รายวัน</p></div>
+                </a>
+                <a href="workout.html" class="menu-card">
+                    <div class="card-icon bg-p3">🏋️</div>
+                    <div class="card-body"><h3>ออกกำลังกาย</h3><p>แนะนำท่าบริหาร</p></div>
+                </a>
+                <a href="water.html" class="menu-card">
+                    <div class="card-icon bg-p4">💧</div>
+                    <div class="card-body"><h3>ดื่มน้ำ</h3><p>บันทึกปริมาณน้ำ</p></div>
+                </a>
+            </div>
+
+            <div class="info-section-title"><span>📊 เกร็ดความรู้สุขภาพ (กดที่รูปเพื่ออ่าน)</span></div>
+            <div class="info-grid">
+                <div class="info-card"><a href="https://www.thaihealth.or.th/" target="_blank" class="info-link"><div class="info-img-box"><img src="https://images.unsplash.com/photo-1549576490-b0b4831ef60a?auto=format&fit=crop&q=80&w=400" alt="Yoga Info"><div class="hover-icon">🔗</div><div class="info-label">ประโยชน์ของโยคะต่อจิตใจ</div></div></a></div>
+                <div class="info-card"><a href="https://ddc.moph.go.th/" target="_blank" class="info-link"><div class="info-img-box"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&q=80&w=400" alt="Food Plate"><div class="hover-icon">🔗</div><div class="info-label">สูตรลดพุง 2:1:1</div></div></a></div>
+                <div class="info-card"><a href="https://www.bangkokhospital.com/" target="_blank" class="info-link"><div class="info-img-box"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=400" alt="Doctor Info"><div class="hover-icon">🔗</div><div class="info-label">7 สัญญาณเตือนโรคหัวใจ</div></div></a></div>
+                <div class="info-card"><a href="https://www.bumrungrad.com/" target="_blank" class="info-link"><div class="info-img-box"><img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80&w=400" alt="Stretch Info"><div class="hover-icon">🔗</div><div class="info-label">ท่ายืดเหยียดแก้ปวดหลัง</div></div></a></div>
+                <div class="info-card"><a href="https://www.rama.mahidol.ac.th/" target="_blank" class="info-link"><div class="info-img-box"><img src="https://images.unsplash.com/photo-1576082835941-6156e504c514?auto=format&fit=crop&q=80&w=400" alt="Sugar Info"><div class="hover-icon">🔗</div><div class="info-label">อันตราย! น้ำตาลแฝงในเครื่องดื่ม</div></div></a></div>
+                <div class="info-card"><a href="https://dmh.go.th/" target="_blank" class="info-link"><div class="info-img-box"><img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&q=80&w=400" alt="Sleep Info"><div class="hover-icon">🔗</div><div class="info-label">นอนหลับดี ชีวีมีสุข</div></div></a></div>
+                <div class="info-card"><a href="https://www.pobpad.com/" target="_blank" class="info-link"><div class="info-img-box"><img src="https://images.unsplash.com/photo-1610725693096-c32133e097e8?auto=format&fit=crop&q=80&w=400" alt="Vitamin Info"><div class="hover-icon">🔗</div><div class="info-label">ผลไม้ที่มีวิตามินซีสูง</div></div></a></div>
+                <div class="info-card"><a href="https://www.samitivejhospitals.com/" target="_blank" class="info-link"><div class="info-img-box"><img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&q=80&w=400" alt="Office Info"><div class="hover-icon">🔗</div><div class="info-label">ปรับท่าทางแก้ออฟฟิศซินโดรม</div></div></a></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            document.querySelector('.navbar').classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

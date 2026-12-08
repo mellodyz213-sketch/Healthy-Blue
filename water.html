@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บันทึกดื่มน้ำ - HealthyBlue</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0083B0; 
+            --secondary: #00B4DB;
+            --accent: #ffb347;
+            --text-dark: #333;
+            --bg-body: #f9fbfd;
+            --card-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            --success: #28a745;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            margin: 0; padding: 0;
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+        }
+
+        header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky; top: 0; z-index: 1000;
+        }
+
+        .container-header {
+            max-width: 1200px; margin: 0 auto; padding: 15px 20px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.8rem; font-weight: 600; color: var(--primary);
+            cursor: pointer; text-decoration: none;
+        }
+
+        .navbar ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 30px; }
+        .navbar a { text-decoration: none; font-size: 1.05rem; color: #666; font-weight: 500; }
+
+        .mobile-menu-btn { display: none; font-size: 1.5rem; cursor: pointer; }
+
+        .main-container {
+            max-width: 1100px; margin: 30px auto; padding: 0 20px 50px;
+            min-height: 80vh;
+        }
+
+        .page-section { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .back-btn { cursor: pointer; color: #888; margin-bottom: 15px; display: inline-block; text-decoration: none; }
+        .back-btn:hover { color: var(--primary); }
+        .tool-card { background: white; padding: 30px; border-radius: 15px; box-shadow: var(--card-shadow); max-width: 500px; margin: 0 auto; }
+        
+        input, button {
+            width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px;
+            border: 1px solid #ddd; box-sizing: border-box; font-family: 'Kanit';
+        }
+        button { background: var(--primary); color: white; border: none; cursor: pointer; font-size: 1rem; }
+        button:hover { background: #005f80; }
+
+        .setup-box {
+            background: #f0f7ff; padding: 20px; border-radius: 12px; margin-bottom: 25px; border: 1px solid #cce4ff; text-align: left;
+        }
+        .setup-box label { font-size: 0.9rem; font-weight: 500; color: #444; display: block; margin-top: 5px; }
+        .setup-box input { margin: 5px 0 12px 0; background: white; }
+
+        .water-display { font-size: 1.3rem; margin: 15px 0; font-weight: 500; }
+        .water-target-highlight { color: var(--primary); font-size: 2.2rem; font-weight: bold; }
+
+        @media (max-width: 768px) {
+            .navbar { display: none; flex-direction: column; position: absolute; top: 60px; left: 0; width: 100%; background: white; padding: 20px; box-shadow: 0 5px 10px rgba(0,0,0,0.1); }
+            .navbar.active { display: flex; }
+            .navbar ul { flex-direction: column; gap: 15px; }
+            .mobile-menu-btn { display: block; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container-header">
+            <a href="index.html" class="logo">💙 HealthyBlue</a>
+            <div class="mobile-menu-btn" onclick="toggleMenu()">☰</div>
+            <nav class="navbar" id="navbar">
+                <ul>
+                    <li><a href="index.html">หน้าแรก</a></li>
+                    <li><a href="news.html">ข่าวสารสุขภาพ</a></li>
+                    <li><a href="hospital.html">โรงพยาบาลใกล้ตัว</a></li>
+                    <li><a href="contact.html">ติดต่อสอบถาม</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <div id="tool_water" class="page-section">
+            <a href="index.html" class="back-btn">← กลับหน้าเมนูหลัก</a>
+            <div class="tool-card" style="text-align:center;">
+                <h3>💧 บันทึกดื่มน้ำประจำวัน</h3>
+                <div style="font-size:3.5rem; margin-bottom: 5px;">🚰</div>
+                
+                <div class="setup-box">
+                    <label>🎂 อายุของคุณ (ปี):</label>
+                    <input type="number" id="userAge" placeholder="ระบุอายุ (เช่น 21)">
+                    
+                    <label>⚖️ น้ำหนักตัว (กก.):</label>
+                    <input type="number" id="userWeight" placeholder="ระบุน้ำหนักตัวปัจจุบัน">
+                    
+                    <button onclick="calculateWaterRequirement()">📊 คำนวณเป้าหมายน้ำดื่ม</button>
+                </div>
+
+                <div class="water-display">
+                    ดื่มไปแล้ว: <span id="waterTotal" class="water-target-highlight">0</span> / <span id="waterTarget">2000</span> มล.
+                </div>
+                
+                <div style="display: flex; gap: 10px; justify-content: center;">
+                    <button onclick="addWater()" style="width:50%;">+ 1 แก้ว (250 มล.)</button>
+                    <button onclick="clearWater()" style="background:#666; width:50%;">ล้างข้อมูล</button>
+                </div>
+                
+                <div id="waterMsg" style="margin-top:20px; font-weight:bold; color:var(--secondary); min-height:30px; transition:0.3s; line-height:1.5;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // โหลดข้อมูลเก่าจาก LocalStorage (ถ้ามี) หากไม่มีจะกำหนดค่าเริ่มต้นให้
+        let water = parseInt(localStorage.getItem('waterAmount')) || 0;
+        let targetWater = parseInt(localStorage.getItem('waterTargetAmount')) || 2000;
+        let savedAge = localStorage.getItem('waterUserAge') || '';
+        let savedWeight = localStorage.getItem('waterUserWeight') || '';
+
+        window.onload = function() {
+            document.getElementById('waterTotal').innerText = water;
+            document.getElementById('waterTarget').innerText = targetWater;
+            document.getElementById('userAge').value = savedAge;
+            document.getElementById('userWeight').value = savedWeight;
+            
+            // เช็กสถานะข้อความยินดีค้างไว้กรณีรีเฟรชหน้าแล้วยังอยู่ที่เป้าหมายเดิม
+            checkMilestoneMessage(false); 
+        }
+
+        function toggleMenu() {
+            document.querySelector('.navbar').classList.toggle('active');
+        }
+
+        // ฟังก์ชันคำนวณปริมาณน้ำตามน้ำหนักตัวและอายุ
+        function calculateWaterRequirement() {
+            const age = parseInt(document.getElementById('userAge').value);
+            const weight = parseFloat(document.getElementById('userWeight').value);
+
+            if (!age || !weight) { 
+                alert("กรุณากรอกอายุและน้ำหนักตัวให้ครบถ้วนเพื่อคำนวณครับ"); 
+                return; 
+            }
+
+            // คำนวณปริมาณน้ำตามสูตรสากล: (น้ำหนัก x 2.2 x 30) / 2
+            let calculatedTarget = Math.round((weight / 2) * 2.2 * 30);
+
+            // ปรับระดับตามอายุเพิ่มเติมเพื่อความปลอดภัย (เช่น ผู้สูงอายุควรลดหลั่นปริมาณลงเล็กน้อยป้องกันภาวะน้ำเกิน)
+            if (age >= 60) {
+                calculatedTarget = Math.round(calculatedTarget * 0.85);
+            }
+
+            // ตั้งค่าขั้นต่ำสุดและสูงสุดเพื่อความปลอดภัยของร่างกาย (ควรอยู่ระหว่าง 1500 ถึง 4000 มล.)
+            if (calculatedTarget < 1500) calculatedTarget = 1500;
+            if (calculatedTarget > 4000) calculatedTarget = 4000;
+
+            targetWater = calculatedTarget;
+            
+            // บันทึกค่าลง LocalStorage
+            localStorage.setItem('waterTargetAmount', targetWater);
+            localStorage.setItem('waterUserAge', age);
+            localStorage.setItem('waterUserWeight', weight);
+
+            // แสดงผลขึ้นหน้าจอ
+            document.getElementById('waterTarget').innerText = targetWater;
+            alert(`คำนวณเป้าหมายเสร็จสิ้น! ปริมาณน้ำที่คุณควรดื่มวันนี้คือ ${targetWater} มล.`);
+            checkMilestoneMessage(false);
+        }
+
+        // ฟังก์ชันบันทึกการเพิ่มน้ำดื่ม
+        function addWater() {
+            water += 250;
+            localStorage.setItem('waterAmount', water);
+            document.getElementById('waterTotal').innerText = water;
+            
+            checkMilestoneMessage(true);
+        }
+
+        // ฟังก์ชันตรวจสอบประวัติการดื่มน้ำเพื่อแสดงความยินดี
+        function checkMilestoneMessage(isAnimate) {
+            let msgBox = document.getElementById('waterMsg');
+            
+            if (water <= 0) {
+                msgBox.innerHTML = "";
+                return;
+            }
+
+            if (water >= targetWater) {
+                msgBox.style.color = "var(--success)";
+                msgBox.innerHTML = `🏆 ยอดเยี่ยมที่สุด! วันนี้คุณดื่มน้ำครบตามเป้าหมาย ${water} มล. แล้ว!<br>ร่างกายของคุณได้รับความสดชื่นและสมดุลอย่างเต็มที่`;
+                if(isAnimate) triggerAnimation(msgBox);
+            } else if (water % 500 === 0) {
+                msgBox.style.color = "var(--secondary)";
+                msgBox.innerHTML = `🎉 สุดยอด! คุณดื่มครบ ${water} มล. แล้ว<br>ร่างกายสดชื่น แข็งแรง ดื่มต่อไปนะ!`;
+                if(isAnimate) triggerAnimation(msgBox);
+            } else {
+                // ถ้าเลยจุดสลักสำคัญและยังไม่ถึงเป้าหมายหลัก ให้เคลียร์กล่องข้อความแจ้งเตือนแก้วล่าสุดชั่วคราว
+                msgBox.innerHTML = "";
+            }
+        }
+
+        function triggerAnimation(element) {
+            element.style.transform = "scale(1.1)";
+            setTimeout(() => { element.style.transform = "scale(1)"; }, 300);
+        }
+
+        // รีเซ็ตล้างข้อมูลทั้งหมด
+        function clearWater() {
+            if(confirm("ต้องการรีเซ็ตประวัติการดื่มน้ำเริ่มต้นใหม่ทั้งหมดในวันนี้หรือไม่?")) {
+                water = 0;
+                targetWater = 2000;
+                localStorage.removeItem('waterAmount');
+                localStorage.removeItem('waterTargetAmount');
+                localStorage.removeItem('waterUserAge');
+                localStorage.removeItem('waterUserWeight');
+                
+                document.getElementById('waterTotal').innerText = water;
+                document.getElementById('waterTarget').innerText = targetWater;
+                document.getElementById('userAge').value = '';
+                document.getElementById('userWeight').value = '';
+                document.getElementById('waterMsg').innerHTML = "";
+            }
+        }
+    </script>
+</body>
+</html>

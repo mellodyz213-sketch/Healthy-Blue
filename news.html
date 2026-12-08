@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ข่าวสารและบทความสุขภาพ - HealthyBlue</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0083B0; 
+            --secondary: #00B4DB;
+            --accent: #ffb347;
+            --text-dark: #333;
+            --bg-body: #f9fbfd;
+            --card-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            margin: 0; padding: 0;
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+        }
+
+        header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky; top: 0; z-index: 1000;
+        }
+
+        .container-header {
+            max-width: 1200px; margin: 0 auto; padding: 15px 20px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.8rem; font-weight: 600; color: var(--primary);
+            cursor: pointer; text-decoration: none;
+        }
+
+        .navbar ul {
+            list-style: none; margin: 0; padding: 0;
+            display: flex; gap: 30px;
+        }
+        .navbar a {
+            text-decoration: none; font-size: 1.05rem; color: #666; font-weight: 500; transition: 0.3s;
+            padding-bottom: 5px;
+        }
+        .navbar a:hover, .navbar a.active-nav {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .mobile-menu-btn { display: none; font-size: 1.5rem; cursor: pointer; }
+
+        .main-container {
+            max-width: 1100px; margin: 30px auto; padding: 0 20px 50px;
+            min-height: 80vh;
+        }
+
+        .page-section { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        h2.page-title {
+            color: var(--primary); border-left: 5px solid var(--accent);
+            padding-left: 15px; margin-bottom: 30px;
+        }
+
+        /* --- 2. News Page Styles --- */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+            gap: 25px;
+            padding-bottom: 40px;
+        }
+        .news-item {
+            background: white; border-radius: 15px; overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05); transition: all 0.3s ease;
+            height: 100%; display: flex; flex-direction: column;
+            border: 1px solid #f0f0f0;
+        }
+        .news-card-link {
+            text-decoration: none; color: inherit; display: flex;
+            flex-direction: column; height: 100%;
+        }
+        .news-item:hover { 
+            transform: translateY(-7px); 
+            box-shadow: 0 10px 25px rgba(0, 131, 176, 0.15);
+            border-color: var(--secondary);
+        }
+        .news-img-wrapper {
+            width: 100%; height: 180px; overflow: hidden; position: relative;
+        }
+        .news-img { 
+            width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s;
+        }
+        .news-item:hover .news-img { transform: scale(1.1); }
+        .news-content { 
+            padding: 20px; flex-grow: 1; display: flex; flex-direction: column;
+        }
+        .news-tag { 
+            align-self: flex-start; background: #e3f2fd; color: var(--primary); 
+            padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; 
+            font-weight: 600; margin-bottom: 10px;
+        }
+        .news-content h3 {
+            font-size: 1.1rem; margin: 0 0 10px 0; line-height: 1.4; color: var(--text-dark);
+        }
+        .news-content p {
+            font-size: 0.9rem; color: #666; margin: 0;
+            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+        }
+        .read-more-btn {
+            margin-top: auto; padding-top: 15px; color: var(--secondary);
+            font-size: 0.9rem; font-weight: 500; display: flex; align-items: center; gap: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .navbar { display: none; flex-direction: column; position: absolute; top: 60px; left: 0; width: 100%; background: white; padding: 20px; box-shadow: 0 5px 10px rgba(0,0,0,0.1); }
+            .navbar.active { display: flex; }
+            .navbar ul { flex-direction: column; gap: 15px; }
+            .mobile-menu-btn { display: block; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container-header">
+            <a href="index.html" class="logo">💙 HealthyBlue</a>
+            <div class="mobile-menu-btn" onclick="toggleMenu()">☰</div>
+            <nav class="navbar" id="navbar">
+                <ul>
+                    <li><a href="index.html">หน้าแรก</a></li>
+                    <li><a href="news.html" class="active-nav">ข่าวสารสุขภาพ</a></li>
+                    <li><a href="hospital.html">โรงพยาบาลใกล้ตัว</a></li>
+                    <li><a href="contact.html">ติดต่อสอบถาม</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <div id="newsPage" class="page-section">
+            <h2 class="page-title">📰 ข่าวสารและบทความสุขภาพ</h2>
+            <div class="news-grid">
+                <div class="news-item"><a href="https://www.thaihealth.or.th/" target="_blank" class="news-card-link"><div class="news-img-wrapper"><img src="https://images.unsplash.com/photo-1584634731339-252c581abfc5?auto=format&fit=crop&q=80&w=400" class="news-img" alt="Mask"></div><div class="news-content"><span class="news-tag">ป้องกันโรค</span><h3>รับมือฝุ่น PM 2.5 อย่างไรให้ปลอดภัย</h3><p>วิธีเลือกหน้ากาก N95 และการดูแลตัวเองเมื่อค่าฝุ่นเกินมาตรฐาน...</p><div class="read-more-btn">อ่านต่อ ➜</div></div></a></div>
+                <div class="news-item"><a href="https://www.rama.mahidol.ac.th/" target="_blank" class="news-card-link"><div class="news-img-wrapper"><img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&q=80&w=400" class="news-img" alt="Office"></div><div class="news-content"><span class="news-tag">ออฟฟิศซินโดรม</span><h3>5 ท่าบริหารแก้ปวดหลังชาวออฟฟิศ</h3><p>ยืดเหยียดง่ายๆ บนเก้าอี้ทำงาน ช่วยลดอาการปวดบ่าไหล่ได้ทันที...</p><div class="read-more-btn">อ่านต่อ ➜</div></div></a></div>
+                <div class="news-item"><a href="https://www.pobpad.com/" target="_blank" class="news-card-link"><div class="news-img-wrapper"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&q=80&w=400" class="news-img" alt="Diet"></div><div class="news-content"><span class="news-tag">โภชนาการ</span><h3>กินคลีน (Clean Food) คืออะไร?</h3><p>หลักการกินอาหารปรุงแต่งน้อย เพื่อสุขภาพที่ดีในระยะยาว...</p><div class="read-more-btn">อ่านต่อ ➜</div></div></a></div>
+                <div class="news-item"><a href="https://dmh.go.th/" target="_blank" class="news-card-link"><div class="news-img-wrapper"><img src="https://images.unsplash.com/photo-1520962922320-2038eebab146?auto=format&fit=crop&q=80&w=400" class="news-img" alt="Mental"></div><div class="news-content"><span class="news-tag">สุขภาพใจ</span><h3>สัญญาณเตือน "ภาวะหมดไฟ" (Burnout)</h3><p>เช็กอาการเหนื่อยหน่ายจากการทำงาน พร้อมวิธีเติมพลังใจให้กลับมาสดใส...</p><div class="read-more-btn">อ่านต่อ ➜</div></div></a></div>
+                <div class="news-item"><a href="https://chulalongkornhospital.go.th/" target="_blank" class="news-card-link"><div class="news-img-wrapper"><img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80&w=400" class="news-img" alt="Yoga"></div><div class="news-content"><span class="news-tag">ออกกำลังกาย</span><h3>โยคะก่อนนอน หลับสบายคลายเครียด</h3><p>รวมท่าโยคะง่ายๆ ที่ช่วยปรับสมดุลร่างกายและจิตใจก่อนเข้านอน...</p><div class="read-more-btn">อ่านต่อ ➜</div></div></a></div>
+                <div class="news-item"><a href="https://ddc.moph.go.th/" target="_blank" class="news-card-link"><div class="news-img-wrapper"><img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=400" class="news-img" alt="Diabetes"></div><div class="news-content"><span class="news-tag">โรคเรื้อรัง</span><h3>รู้ทัน "เบาหวาน" ป้องกันได้</h3><p>ลดหวาน ลดแป้ง ออกกำลังกาย ห่างไกลโรคเบาหวานประเภทที่ 2...</p><div class="read-more-btn">อ่านต่อ ➜</div></div></a></div>
+                <div class="news-item"><a href="https://www.si.mahidol.ac.th/" target="_blank" class="news-card-link"><div class="news-img-wrapper"><img src="https://images.unsplash.com/photo-1549476464-37392f717541?auto=format&fit=crop&q=80&w=400" class="news-img" alt="Running"></div><div class="news-content"><span class="news-tag">ออกกำลังกาย</span><h3>วิ่งโซน 2 คืออะไร? ลดไขมันได้จริงไหม</h3><p>เทคนิคการวิ่งคุมหัวใจ เพื่อการเผาผลาญไขมันอย่างมีประสิทธิภาพ...</p><div class="read-more-btn">อ่านต่อ ➜</div></div></a></div>
+                <div class="news-item"><a href="https://www.bumrungrad.com/" target="_blank" class="news-card-link"><div class="news-img-wrapper"><img src="https://images.unsplash.com/photo-1616391182219-e080b4d1043a?auto=format&fit=crop&q=80&w=400" class="news-img" alt="Skin"></div><div class="news-content"><span class="news-tag">ความงาม</span><h3>วิธีทาครีมกันแดดที่ถูกต้อง</h3><p>ปกป้องผิวจาก UV อย่างไรให้ได้ผล ลดฝ้า กระ และริ้วรอยก่อนวัย...</p><div class="read-more-btn">อ่านต่อ ➜</div></div></a></div>
+                <div class="news-item"><a href="https://www.samitivejhospitals.com/" target="_blank" class="news-card-link"><div class="news-img-wrapper"><img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&q=80&w=400" class="news-img" alt="Sleep"></div><div class="news-content"><span class="news-tag">การนอน</span><h3>นอนไม่หลับทำไงดี?</h3><p>ปรับ Sleep Hygiene สุขอนามัยการนอน เพื่อการพักผ่อนที่มีคุณภาพ...</p><div class="read-more-btn">อ่านต่อ ➜</div></div></a></div>
+                <div class="news-item"><a href="https://www.thaihealth.or.th/" target="_blank" class="news-card-link"><div class="news-img-wrapper"><img src="https://images.unsplash.com/photo-1534043464124-383296a3efd0?auto=format&fit=crop&q=80&w=400" class="news-img" alt="Water"></div><div class="news-content"><span class="news-tag">สุขภาพทั่วไป</span><h3>ดื่มน้ำวันละ 8 แก้ว จริงหรือหลอก?</h3><p>คำนวณปริมาณน้ำที่ร่างกายต้องการต่อวัน ตามน้ำหนักตัวของคุณ...</p><div class="read-more-btn">อ่านต่อ ➜</div></div></a></div>
+                <div class="news-item"><a href="https://www.phyathai.com/" target="_blank" class="news-card-link"><div class="news-img-wrapper"><img src="https://images.unsplash.com/photo-1610725693096-c32133e097e8?auto=format&fit=crop&q=80&w=400" class="news-img" alt="Vitamin C"></div><div class="news-content"><span class="news-tag">โภชนาการ</span><h3>วิตามินซีธรรมชาติ หาได้จากไหน</h3><p>ไม่ต้องพึ่งอาหารเสริม กับ 10 ผลไม้ไทยที่มีวิตามินซีสูงปรี๊ด...</p><div class="read-more-btn">อ่านต่อ ➜</div></div></a></div>
+                <div class="news-item"><a href="https://www.bangkokhospital.com/" target="_blank" class="news-card-link"><div class="news-img-wrapper"><img src="https://images.unsplash.com/photo-1581093450021-4a7360e9a6b5?auto=format&fit=crop&q=80&w=400" class="news-img" alt="Weight training"></div><div class="news-content"><span class="news-tag">ออกกำลังกาย</span><h3>ผู้หญิงเล่นเวท ตัวจะใหญ่จริงไหม?</h3><p>ลบความเชื่อผิดๆ การสร้างกล้ามเนื้อช่วยเผาผลาญไขมันและกระชับสัดส่วน...</p><div class="read-more-btn">อ่านต่อ ➜</div></div></a></div>
+                <div class="news-item"><a href="https://www.rama.mahidol.ac.th/" target="_blank" class="news-card-link"><div class="news-img-wrapper"><img src="https://images.unsplash.com/photo-1555212697-194d092e3b8f?auto=format&fit=crop&q=80&w=400" class="news-img" alt="Eyes"></div><div class="news-content"><span class="news-tag">สุขภาพตา</span><h3>สูตร 20-20-20 ถนอมสายตา</h3><p>ลดอาการตาล้าจากหน้าจอคอมพิวเตอร์ ด้วยเทคนิคง่ายๆ ทำได้ทุกวัน...</p><div class="read-more-btn">อ่านต่อ ➜</div></div></a></div>
+                <div class="news-item"><a href="https://www.si.mahidol.ac.th/" target="_blank" class="news-card-link"><div class="news-img-wrapper"><img src="https://images.unsplash.com/photo-1576082835941-6156e504c514?auto=format&fit=crop&q=80&w=400" class="news-img" alt="Sugar"></div><div class="news-content"><span class="news-tag">โภชนาการ</span><h3>อันตรายจาก "น้ำตาลแฝง"</h3><p>เช็กเครื่องดื่มและขนมยอดฮิต ที่มีน้ำตาลเกินความจำเป็น...</p><div class="read-more-btn">อ่านต่อ ➜</div></div></a></div>
+                <div class="news-item"><a href="https://dmh.go.th/" target="_blank" class="news-card-link"><div class="news-img-wrapper"><img src="https://images.unsplash.com/photo-1590086782792-42dd2350140d?auto=format&fit=crop&q=80&w=400" class="news-img" alt="Meditate"></div><div class="news-content"><span class="news-tag">สุขภาพใจ</span><h3>ฝึกสมาธิวันละ 5 นาที</h3><p>เทคนิค Mindfulness ลดความวิตกกังวล และเพิ่มประสิทธิภาพการทำงาน...</p><div class="read-more-btn">อ่านต่อ ➜</div></div></a></div>
+                <div class="news-item"><a href="https://www.pobpad.com/" target="_blank" class="news-card-link"><div class="news-img-wrapper"><img src="https://images.unsplash.com/photo-1535914254981-b5012eebbd15?auto=format&fit=crop&q=80&w=400" class="news-img" alt="IF"></div><div class="news-content"><span class="news-tag">ลดน้ำหนัก</span><h3>ทำ IF (Intermittent Fasting) อย่างถูกวิธี</h3><p>มือใหม่หัดทำ IF เริ่มต้นอย่างไรไม่ให้โหย และไม่เสียสุขภาพ...</p><div class="read-more-btn">อ่านต่อ ➜</div></div></a></div>
+                <div class="news-item"><a href="https://www.bumrungrad.com/" target="_blank" class="news-card-link"><div class="news-img-wrapper"><img src="https://images.unsplash.com/photo-1584362917165-526a968579e8?auto=format&fit=crop&q=80&w=400" class="news-img" alt="Checkup"></div><div class="news-content"><span class="news-tag">ตรวจสุขภาพ</span><h3>ตรวจสุขภาพประจำปี จำเป็นไหม?</h3><p>รายการตรวจสุขภาพที่เหมาะสมตามช่วงวัย 20, 30, 40+ ควรตรวจอะไรบ้าง...</p><div class="read-more-btn">อ่านต่อ ➜</div></div></a></div>
+                <div class="news-item"><a href="https://www.thaihealth.or.th/" target="_blank" class="news-card-link"><div class="news-img-wrapper"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&q=80&w=400" class="news-img" alt="Salad"></div><div class="news-content"><span class="news-tag">โภชนาการ</span><h3>Plant-Based Diet เทรนด์อาหารแห่งอนาคต</h3><p>การกินเน้นพืชผัก ดีต่อสุขภาพและสิ่งแวดล้อมอย่างไร...</p><div class="read-more-btn">อ่านต่อ ➜</div></div></a></div>
+                <div class="news-item"><a href="https://www.redcross.or.th/" target="_blank" class="news-card-link"><div class="news-img-wrapper"><img src="https://images.unsplash.com/photo-1518152006812-edab29b069ac?auto=format&fit=crop&q=80&w=400" class="news-img" alt="First Aid"></div><div class="news-content"><span class="news-tag">ปฐมพยาบาล</span><h3>CPR พื้นฐานที่ทุกคนควรรู้</h3><p>ขั้นตอนการกู้ชีพเบื้องต้น เมื่อพบคนหมดสติ ไม่หายใจ...</p><div class="read-more-btn">อ่านต่อ ➜</div></div></a></div>
+                <div class="news-item"><a href="https://www.chulalongkornhospital.go.th/" target="_blank" class="news-card-link"><div class="news-img-wrapper"><img src="https://images.unsplash.com/photo-1628170830253-199fa6887550?auto=format&fit=crop&q=80&w=400" class="news-img" alt="Gut Health"></div><div class="news-content"><span class="news-tag">สุขภาพลำไส้</span><h3>โพรไบโอติกส์ (Probiotics) คืออะไร?</h3><p>จุลินทรีย์ดีผู้ช่วยดูแลลำไส้ และระบบภูมิคุ้มกันของร่างกาย...</p><div class="read-more-btn">อ่านต่อ ➜</div></div></a></div>
+                <div class="news-item"><a href="https://www.samitivejhospitals.com/" target="_blank" class="news-card-link"><div class="news-img-wrapper"><img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&q=80&w=400" class="news-img" alt="Aging"></div><div class="news-content"><span class="news-tag">ผู้สูงอายุ</span><h3>Active Aging สูงวัยอย่างมีคุณภาพ</h3><p>การเตรียมตัวเข้าสู่สังคมผู้สูงอายุ ให้ร่างกายแข็งแรงและจิตใจเบิกบาน...</p><div class="read-more-btn">อ่านต่อ ➜</div></div></a></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            document.querySelector('.navbar').classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
